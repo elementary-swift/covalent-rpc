@@ -3,16 +3,13 @@ import PackageDescription
 
 let package = Package(
     name: "elementary-live-streams",
-    platforms: [.macOS(.v26)],
+    platforms: [.macOS(.v27)],
     dependencies: [
         .package(name: "covalent-rpc", path: "../.."),
         .package(url: "https://github.com/elementary-swift/elementary-ui.git", from: "0.9.2"),
         .package(url: "https://github.com/elementary-swift/elementary-flow.git", from: "0.1.0"),
         .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", from: "0.62.0"),
-        .package(
-            url: "https://github.com/sliemeobn/swift-foundation.git",
-            branch: "experimental/new-codable"
-        ),
+        .package(url: "https://github.com/swiftlang/swift-serialization.git", exact: "0.0.1"),
         .package(url: "https://github.com/hummingbird-project/hummingbird.git", from: "2.29.0"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.6.0"),
     ],
@@ -21,7 +18,7 @@ let package = Package(
             name: "Shared",
             dependencies: [
                 .product(name: "CovalentRPC", package: "covalent-rpc"),
-                .product(name: "NewCodable", package: "swift-foundation"),
+                .product(name: "NewCodable", package: "swift-serialization"),
             ]
         ),
         .executableTarget(
@@ -32,7 +29,7 @@ let package = Package(
                 .product(name: "CovalentRPCFetch", package: "covalent-rpc"),
                 .product(name: "ElementaryUI", package: "elementary-ui"),
                 .product(name: "ElementaryFlow", package: "elementary-flow"),
-                .product(name: "NewCodable", package: "swift-foundation"),
+                .product(name: "NewCodable", package: "swift-serialization"),
                 .product(name: "JavaScriptKit", package: "JavaScriptKit"),
                 .product(name: "JavaScriptEventLoop", package: "JavaScriptKit"),
             ],

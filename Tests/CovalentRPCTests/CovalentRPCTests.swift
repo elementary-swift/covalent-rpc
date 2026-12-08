@@ -109,7 +109,7 @@ distributed actor Vault {
 
 @Resolvable
 protocol Generics: RPCService {
-    distributed func pick<Value: JSONCodable & Sendable>(_ value: Value) async throws -> String
+    distributed func pick<Value: CommonCodable & Sendable>(_ value: Value) async throws -> String
 }
 
 extension Generics {

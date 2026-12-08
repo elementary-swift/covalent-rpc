@@ -7,7 +7,7 @@ Works with Embedded Swift in the browser!
 
 > [!WARNING]
 > **Early proof of concept. Not ready for use.**
-> No releases yet. The API and the wire format will change without notice. Requires a Swift `main` snapshot and the experimental `NewCodable` branch of swift-foundation.
+> No releases yet. The API and the wire format will change without notice. Requires a Swift `main` snapshot.
 
 ## Live demo
 
