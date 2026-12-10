@@ -11,7 +11,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-serialization.git", exact: "0.0.1"),
         .package(url: "https://github.com/apple/swift-http-types.git", from: "1.8.0", traits: []),
-        .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", from: "0.62.0"),
+        .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", from: "0.65.0"),
     ],
     targets: [
         .target(

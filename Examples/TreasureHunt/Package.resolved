@@ -1,5 +1,5 @@
 {
-  "originHash" : "e9ac09fda28abc8dd70f32305a339216bcf4eeef4ef2b482cfa9221f7d948654",
+  "originHash" : "321fabf91ae046916ffe1bdf80790ff64bbfcd548fce1f0da1c0bff6c81408c5",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/elementary-swift/elementary-ui.git",
       "state" : {
-        "revision" : "fcb3fbb7a8a5ff3e4d636d97e81f24bc48491af8",
-        "version" : "0.9.2"
+        "revision" : "15c50cb7d7924bb0f83fdb7df4c68d199a93529d",
+        "version" : "0.10.0"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftwasm/JavaScriptKit.git",
       "state" : {
-        "revision" : "1db19018c02a5d072e27baa8c8f926d037387453",
-        "version" : "0.63.1"
+        "revision" : "c9e8ac504654a32bfb1cd7df3facf42f32709608",
+        "version" : "0.65.0"
       }
     },
     {
@@ -164,24 +164,6 @@
       }
     },
     {
-      "identity" : "swift-foundation",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sliemeobn/swift-foundation.git",
-      "state" : {
-        "branch" : "experimental/new-codable",
-        "revision" : "7c60b359f3aafff9778e35bf913524a65664df96"
-      }
-    },
-    {
-      "identity" : "swift-foundation-icu",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-foundation-icu",
-      "state" : {
-        "branch" : "main",
-        "revision" : "314c6208a0d75a8a9865d129322639bb0fe75dca"
-      }
-    },
-    {
       "identity" : "swift-http-structured-headers",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-http-structured-headers.git",
@@ -272,6 +254,15 @@
       }
     },
     {
+      "identity" : "swift-serialization",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-serialization.git",
+      "state" : {
+        "revision" : "5c279dfe8610692728c9088a2b249d7fbdcf6dbf",
+        "version" : "0.0.1"
+      }
+    },
+    {
       "identity" : "swift-service-context",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-service-context.git",
@@ -294,8 +285,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-syntax",
       "state" : {
-        "branch" : "main",
-        "revision" : "881ca1b65608e17bd9cfc645ee2af2bf26c5cd2f"
+        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
+        "version" : "604.0.0"
       }
     },
     {
