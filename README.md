@@ -7,7 +7,11 @@ Works with Embedded Swift in the browser!
 
 > [!WARNING]
 > **Early proof of concept. Not ready for use.**
-> No releases yet. The API and the wire format will change without notice. Requires a Swift `main` snapshot.
+> Alpha releases only. The API and the wire format will change without notice. Requires a Swift `main` snapshot.
+>
+> ```swift
+> .package(url: "https://github.com/elementary-swift/covalent-rpc.git", exact: "0.1.0-alpha.0")
+> ```
 
 ## Live demo
 
