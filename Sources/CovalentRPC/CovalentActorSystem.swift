@@ -10,7 +10,7 @@ public final class CovalentActorSystem: DistributedActorSystem, Sendable {
     public typealias InvocationEncoder = RPCInvocationEncoder
     public typealias InvocationDecoder = RPCInvocationDecoder
     public typealias ResultHandler = RPCResultHandler
-    public typealias SerializationRequirement = JSONCodable
+    public typealias SerializationRequirement = CommonCodable
 
     /// Set on a client, `nil` on a server.
     private let transport: (any RPCTransport)?
@@ -49,7 +49,7 @@ public final class CovalentActorSystem: DistributedActorSystem, Sendable {
         RPCInvocationEncoder()
     }
 
-    public func remoteCall<Act: DistributedActor, Err: Error, Res: JSONCodable>(
+    public func remoteCall<Act: DistributedActor, Err: Error, Res: CommonCodable>(
         on actor: Act,
         target: RemoteCallTarget,
         invocation: inout RPCInvocationEncoder,
@@ -67,7 +67,7 @@ public final class CovalentActorSystem: DistributedActorSystem, Sendable {
 
     /// Picked over ``remoteCall(on:target:invocation:throwing:returning:)`` for a method that returns
     /// a stream: makes the call, and returns once the server has started the stream.
-    public func remoteCall<Act: DistributedActor, Err: Error, Element: JSONCodable & SendableMetatype>(
+    public func remoteCall<Act: DistributedActor, Err: Error, Element: CommonCodable & SendableMetatype>(
         on actor: Act,
         target: RemoteCallTarget,
         invocation: inout RPCInvocationEncoder,

@@ -2,7 +2,7 @@ public import Distributed
 public import NewCodable
 
 public struct RPCInvocationDecoder: DistributedTargetInvocationDecoder {
-    public typealias SerializationRequirement = JSONCodable
+    public typealias SerializationRequirement = CommonCodable
 
     /// A copy, as the runtime requires a decoder that is copyable and escapable, so it can't
     /// borrow the arguments.
@@ -33,7 +33,7 @@ public struct RPCInvocationDecoder: DistributedTargetInvocationDecoder {
     /// Takes each argument from where the last one ended, and checks what follows it, so a broken
     /// body fails at the argument before the fault. Arguments past the method's last are ignored:
     /// the runtime doesn't say which one is the last.
-    public mutating func decodeNextArgument<Argument: JSONCodable>() throws -> Argument {
+    public mutating func decodeNextArgument<Argument: CommonCodable>() throws -> Argument {
         let bytes = body.span
         var json = JSONScanner(bytes, from: position)
         if json.skip(.closeBracket) {
@@ -65,14 +65,14 @@ public struct RPCInvocationDecoder: DistributedTargetInvocationDecoder {
 
 /// Records how a call ended, for the server to answer with.
 public final class RPCResultHandler: DistributedTargetInvocationResultHandler {
-    public typealias SerializationRequirement = JSONCodable
+    public typealias SerializationRequirement = CommonCodable
 
     private var reply: RPCReply?
     private var thrown: (any Error)?
 
     init() {}
 
-    public func onReturn<Success: JSONCodable>(value: Success) async throws {
+    public func onReturn<Success: CommonCodable>(value: Success) async throws {
         #if !hasFeature(Embedded)
         // The runtime calls this generically, with the method's return type, so only a cast can
         // tell a stream apart. The type is checked first: a cast of the value alone would also

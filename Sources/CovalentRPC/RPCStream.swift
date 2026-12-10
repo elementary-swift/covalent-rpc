@@ -29,7 +29,7 @@ import Synchronization
 /// while producing, ``RPCError/Code/cancelled`` when the iterating task is cancelled,
 /// ``RPCError/Code/unavailable`` when the connection breaks, and
 /// ``RPCError/Code/failedPrecondition`` when it is iterated again.
-public struct RPCStream<Element: JSONCodable>: AsyncSequence, Sendable {
+public struct RPCStream<Element: CommonCodable>: AsyncSequence, Sendable {
     public typealias Failure = RPCError
 
     /// Starts the sequence, and returns what reads its next value. Taken by the first iteration.
@@ -98,14 +98,12 @@ public struct RPCStream<Element: JSONCodable>: AsyncSequence, Sendable {
 
 /// Only so a distributed method can return it: its values travel apart from the result. Anywhere
 /// else, e.g. as an argument or inside an `Optional`, it neither encodes nor decodes.
-extension RPCStream: JSONCodable {
-    public func encode(to encoder: inout JSONDirectEncoder) throws(CodingError.Encoding) {
+extension RPCStream: CommonCodable {
+    public func encode(to encoder: inout some CommonEncoder & ~Copyable & ~Escapable) throws(CodingError.Encoding) {
         throw CodingError.Encoding(kind: .unsupportedType(expectedTypeDescription: "RPCStream"))
     }
 
-    public static func decode<D: JSONDecoderProtocol & ~Escapable>(
-        from decoder: inout D
-    ) throws(CodingError.Decoding) -> Self {
+    public static func decode(from decoder: inout some CommonDecoder & ~Escapable) throws(CodingError.Decoding) -> Self {
         throw CodingError.Decoding(kind: .unsupportedType(expectedTypeDescription: "RPCStream"))
     }
 }

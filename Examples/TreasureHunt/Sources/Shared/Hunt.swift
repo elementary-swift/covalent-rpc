@@ -3,7 +3,7 @@ import Distributed
 import NewCodable
 
 /// One hunt.
-@JSONCodable
+@CommonCodable
 public struct Game: Sendable, Hashable {
     public var name: String
     /// The map is `size` × `size` squares.
@@ -16,7 +16,7 @@ public struct Game: Sendable, Hashable {
 }
 
 /// A square on the map, counted from the top left.
-@JSONCodable
+@CommonCodable
 public struct Cell: Sendable, Hashable {
     public var row: Int
     public var column: Int
@@ -28,7 +28,7 @@ public struct Cell: Sendable, Hashable {
 }
 
 /// What digging at a square turned up.
-@JSONCodable
+@CommonCodable
 public enum DigResult: Sendable, Equatable {
     case found
     /// Steps along rows and columns to the treasure.
