@@ -3,10 +3,11 @@ import PackageDescription
 
 let package = Package(
     name: "covalent-rpc",
-    platforms: [.macOS(.v27)],
+    platforms: [.macOS(.v27), .iOS(.v27)],
     products: [
         .library(name: "CovalentRPC", targets: ["CovalentRPC"]),
         .library(name: "CovalentRPCFetch", targets: ["CovalentRPCFetch"]),
+        .library(name: "CovalentRPCURLSession", targets: ["CovalentRPCURLSession"]),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-serialization.git", exact: "0.0.1"),
@@ -46,9 +47,27 @@ let package = Package(
                 .plugin(name: "BridgeJS", package: "JavaScriptKit")
             ]
         ),
+        .target(
+            name: "CovalentRPCURLSession",
+            dependencies: [
+                "CovalentRPC",
+                .product(name: "HTTPTypes", package: "swift-http-types"),
+            ],
+            swiftSettings: [
+                .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InternalImportsByDefault"),
+                .enableUpcomingFeature("MemberImportVisibility"),
+                .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            ]
+        ),
         .testTarget(
             name: "CovalentRPCTests",
             dependencies: ["CovalentRPC"],
+            swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]
+        ),
+        .testTarget(
+            name: "CovalentRPCURLSessionTests",
+            dependencies: ["CovalentRPC", "CovalentRPCURLSession"],
             swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]
         ),
     ]
