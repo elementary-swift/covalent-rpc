@@ -85,6 +85,13 @@ The browser sends calls with `fetch`, from `CovalentRPCFetch`:
 let transport = RPCHTTPTransport(executor: FetchExecutor(), options: .init(basePath: "/rpc"))
 ```
 
+An app on macOS or iOS sends them with `URLSession`, from `CovalentRPCURLSession`:
+
+```swift
+let executor = URLSessionExecutor(baseURL: URL(string: "https://api.example.com")!)
+let transport = RPCHTTPTransport(executor: executor, options: .init(basePath: "/rpc"))
+```
+
 The server answers them from your HTTP handler:
 
 ```swift
