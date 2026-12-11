@@ -119,15 +119,15 @@ final class LoopbackProtocol: URLProtocol {
                 httpVersion: "HTTP/1.1",
                 headerFields: fields
             )!
-            this.client?.urlProtocol(this, didReceive: urlResponse, cacheStoragePolicy: .notAllowed)
+            this.report { $0.urlProtocol(this, didReceive: urlResponse, cacheStoragePolicy: .notAllowed) }
             do {
                 try await response.streamBody { chunk in
                     try Task.checkCancellation()
-                    this.client?.urlProtocol(this, didLoad: chunk.withUnsafeBufferPointer { Data(buffer: $0) })
+                    this.report { $0.urlProtocol(this, didLoad: chunk.withUnsafeBufferPointer { Data(buffer: $0) }) }
                 }
-                this.client?.urlProtocolDidFinishLoading(this)
+                this.report { $0.urlProtocolDidFinishLoading(this) }
             } catch {
-                this.client?.urlProtocol(this, didFailWithError: error)
+                this.report { $0.urlProtocol(this, didFailWithError: error) }
             }
         }
         response.withLock { $0 = task }
@@ -135,6 +135,13 @@ final class LoopbackProtocol: URLProtocol {
 
     override func stopLoading() {
         response.withLock { $0?.cancel() }
+    }
+
+    /// Skipped once `stopLoading` cancelled the response: FoundationNetworking traps when a stopped
+    /// protocol calls its client.
+    private func report(_ call: (any URLProtocolClient) -> Void) {
+        guard !Task.isCancelled, let client else { return }
+        call(client)
     }
 
     /// `URLSession` hands a protocol the body as a stream.
