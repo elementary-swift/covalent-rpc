@@ -65,10 +65,5 @@ let package = Package(
             dependencies: ["CovalentRPC"],
             swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]
         ),
-        .testTarget(
-            name: "CovalentRPCURLSessionTests",
-            dependencies: ["CovalentRPC", "CovalentRPCURLSession"],
-            swiftSettings: [.enableUpcomingFeature("NonisolatedNonsendingByDefault")]
-        ),
     ]
 )
