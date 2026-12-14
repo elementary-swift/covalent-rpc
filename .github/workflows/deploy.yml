@@ -51,7 +51,12 @@ jobs:
         with:
           toolchain: ${{ env.SWIFT_TOOLCHAIN }}
       - name: Install Swift WASM SDK
-        run: swift sdk install "$WASM_SDK_URL" --checksum "$WASM_SDK_CHECKSUM"
+        # Not `swift sdk install <url>`: its download crashes with libcurl >= 8.11 (swift-corelibs-foundation#5469).
+        run: |
+          bundle="$RUNNER_TEMP/$(basename "$WASM_SDK_URL")"
+          curl -fsSL --retry 3 -o "$bundle" "$WASM_SDK_URL"
+          echo "$WASM_SDK_CHECKSUM  $bundle" | sha256sum -c -
+          swift sdk install "$bundle"
       - uses: phi-ag/setup-binaryen@669f9ccf7c6f8dfeb464af89d27d55a0659b1de7 # v1.0.12
         with:
           version: "123"
