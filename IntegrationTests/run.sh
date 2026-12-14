@@ -2,10 +2,13 @@
 # Starts the test server, then runs the client tests against it.
 #   ./run.sh            URLSession and Fetch
 #   ./run.sh urlsession URLSession only (native)
-#   ./run.sh fetch      Fetch only (Wasm in Node; WASM_SDK names the Swift SDK)
+#   ./run.sh fetch      Fetch only (Wasm in Node; WASM_SDK names the Swift SDK, else the one for .swift-version)
 set -euo pipefail
 cd "$(dirname "$0")"
 suites="${1:-urlsession fetch}"
+# 6.5.x-snapshot-2026-12-11 -> swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-11-a_wasm
+toolchain="$(cat ../.swift-version)"
+wasm_sdk="${WASM_SDK:-swift-${toolchain%-snapshot-*}-DEVELOPMENT-SNAPSHOT-${toolchain##*-snapshot-}-a_wasm}"
 
 swift build --product TestServer
 log="$(mktemp)"
@@ -26,7 +29,7 @@ echo "Test server at $COVALENT_TEST_SERVER"
 for suite in $suites; do
     case "$suite" in
         urlsession) swift test ;;
-        fetch) swift package --disable-sandbox --swift-sdk "${WASM_SDK:-swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a_wasm}" js test --environment node ;;
+        fetch) swift package --disable-sandbox --swift-sdk "$wasm_sdk" js test --environment node ;;
         *) echo "Unknown suite: $suite" >&2; exit 1 ;;
     esac
 done

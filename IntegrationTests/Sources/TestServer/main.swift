@@ -30,8 +30,8 @@ let app = Application(
     router: router,
     configuration: .init(address: .hostname("127.0.0.1", port: 0)),
     onServerRunning: { channel in
-        print("http://127.0.0.1:\(channel.localAddress!.port!)")
-        fflush(stdout)
+        // Unbuffered, so `run.sh` sees it while the server runs.
+        FileHandle.standardOutput.write(Data("http://127.0.0.1:\(channel.localAddress!.port!)\n".utf8))
     }
 )
 try await app.runService()
