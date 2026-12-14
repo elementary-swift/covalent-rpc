@@ -19,20 +19,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
         with:
-          toolchain: main-snapshot-2026-11-26
+          toolchain: 6.5.x-snapshot-2026-12-09
       - run: swift format lint --strict -rp .
 
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [6.5.x-snapshot-2026-12-09, main-snapshot-2026-11-26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
         with:
-          toolchain: main-snapshot-2026-11-26
+          toolchain: ${{ matrix.toolchain }}
       - run: swift test
 
   test-treasure-hunt:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [6.5.x-snapshot-2026-12-09, main-snapshot-2026-11-26]
     defaults:
       run:
         working-directory: Examples/TreasureHunt
@@ -40,11 +48,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
         with:
-          toolchain: main-snapshot-2026-11-26
+          toolchain: ${{ matrix.toolchain }}
       - run: swift test
 
   build-treasure-hunt-web:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - toolchain: 6.5.x-snapshot-2026-12-09
+            wasm-sdk-url: https://download.swift.org/swift-6.5.x-branch/wasm-sdk/swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-09-a/swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-09-a_wasm.artifactbundle.tar.gz
+            wasm-sdk-checksum: 0f6aa4703bd18b508d10c925e8e0b5f1c237e72ac491702628c68d90762fb0bb
+          - toolchain: main-snapshot-2026-11-26
+            wasm-sdk-url: https://download.swift.org/development/wasm-sdk/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a_wasm.artifactbundle.tar.gz
+            wasm-sdk-checksum: 3944d8ba2e16f9219aa04c8cc4d6080c4cc6efc0366a2465f0aa1635e8b2d852
     defaults:
       run:
         working-directory: Examples/TreasureHunt
@@ -52,8 +70,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
         with:
-          toolchain: main-snapshot-2026-11-26
-      - run: swift sdk install https://download.swift.org/development/wasm-sdk/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a_wasm.artifactbundle.tar.gz --checksum 3944d8ba2e16f9219aa04c8cc4d6080c4cc6efc0366a2465f0aa1635e8b2d852
+          toolchain: ${{ matrix.toolchain }}
+      - run: swift sdk install "${{ matrix.wasm-sdk-url }}" --checksum "${{ matrix.wasm-sdk-checksum }}"
       - uses: phi-ag/setup-binaryen@669f9ccf7c6f8dfeb464af89d27d55a0659b1de7 # v1.0.12
         with:
           version: "123"
@@ -67,6 +85,10 @@ jobs:
 
   test-live-streams:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [6.5.x-snapshot-2026-12-09, main-snapshot-2026-11-26]
     defaults:
       run:
         working-directory: Examples/LiveStreams
@@ -74,11 +96,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
         with:
-          toolchain: main-snapshot-2026-11-26
+          toolchain: ${{ matrix.toolchain }}
       - run: swift test
 
   build-live-streams-web:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - toolchain: 6.5.x-snapshot-2026-12-09
+            wasm-sdk-url: https://download.swift.org/swift-6.5.x-branch/wasm-sdk/swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-09-a/swift-6.5.x-DEVELOPMENT-SNAPSHOT-2026-12-09-a_wasm.artifactbundle.tar.gz
+            wasm-sdk-checksum: 0f6aa4703bd18b508d10c925e8e0b5f1c237e72ac491702628c68d90762fb0bb
+          - toolchain: main-snapshot-2026-11-26
+            wasm-sdk-url: https://download.swift.org/development/wasm-sdk/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a_wasm.artifactbundle.tar.gz
+            wasm-sdk-checksum: 3944d8ba2e16f9219aa04c8cc4d6080c4cc6efc0366a2465f0aa1635e8b2d852
     defaults:
       run:
         working-directory: Examples/LiveStreams
@@ -86,8 +118,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
         with:
-          toolchain: main-snapshot-2026-11-26
-      - run: swift sdk install https://download.swift.org/development/wasm-sdk/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a/swift-DEVELOPMENT-SNAPSHOT-2026-11-26-a_wasm.artifactbundle.tar.gz --checksum 3944d8ba2e16f9219aa04c8cc4d6080c4cc6efc0366a2465f0aa1635e8b2d852
+          toolchain: ${{ matrix.toolchain }}
+      - run: swift sdk install "${{ matrix.wasm-sdk-url }}" --checksum "${{ matrix.wasm-sdk-checksum }}"
       - uses: phi-ag/setup-binaryen@669f9ccf7c6f8dfeb464af89d27d55a0659b1de7 # v1.0.12
         with:
           version: "123"
