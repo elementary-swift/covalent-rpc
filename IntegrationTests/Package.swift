@@ -29,7 +29,8 @@ let package = Package(
                 .product(name: "Hummingbird", package: "hummingbird"),
             ]
         ),
-        // JavaScriptKit's test packager skips conditional dependencies, so Fetch's are unconditional.
+        // JavaScriptKit's test packager skips conditional dependencies when it gathers BridgeJS glue,
+        // so the ones with glue are unconditional.
         .testTarget(
             name: "ClientTests",
             dependencies: [
@@ -38,7 +39,12 @@ let package = Package(
                 .product(name: "CovalentRPCURLSession", package: "covalent-rpc", condition: .when(platforms: [.macOS, .linux])),
                 .product(name: "CovalentRPCFetch", package: "covalent-rpc"),
                 .product(name: "JavaScriptKit", package: "JavaScriptKit"),
-                .product(name: "JavaScriptEventLoopTestSupport", package: "JavaScriptKit"),
+                // Natively it would take over the global executor, which aborts on Linux.
+                .product(
+                    name: "JavaScriptEventLoopTestSupport",
+                    package: "JavaScriptKit",
+                    condition: .when(platforms: [.wasi])
+                ),
             ]
         ),
     ]
