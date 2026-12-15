@@ -35,6 +35,25 @@ jobs:
           toolchain: 6.5.x-snapshot-2026-12-11
       - run: swift test
 
+  integration-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
+        with:
+          toolchain: 6.5.x-snapshot-2026-12-11
+      - name: Install Swift WASM SDK
+        # Not `swift sdk install <url>`: its download crashes with libcurl >= 8.11 (swift-corelibs-foundation#5469).
+        run: |
+          bundle="$RUNNER_TEMP/$(basename "$WASM_SDK_URL")"
+          curl -fsSL --retry 3 -o "$bundle" "$WASM_SDK_URL"
+          echo "$WASM_SDK_CHECKSUM  $bundle" | sha256sum -c -
+          swift sdk install "$bundle"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: IntegrationTests/run.sh
+
   test-treasure-hunt:
     runs-on: ubuntu-latest
     defaults:

@@ -316,7 +316,7 @@ func malformedBodyIsAnInvalidArgument(body: String) async throws {
 // MARK: - HTTP
 
 @Test func httpTransportPostsToThePath() async throws {
-    let client = HTTPLoopback(server: noteServer(basePath: "/rpc"))
+    let client = StaticHTTPExecutor(status: .ok, body: #""hi""#)
     let transport = RPCHTTPTransport(
         executor: client,
         options: .init(basePath: "/rpc") { $0[.authorization] = "Bearer x" }
@@ -330,16 +330,6 @@ func malformedBodyIsAnInvalidArgument(body: String) async throws {
     #expect(request.headerFields[.authorization] == "Bearer x")
     #expect(request.headerFields[.contentType] == "application/json")
     #expect(request.headerFields[.accept] == "application/json")
-}
-
-@Test func httpRoundTripKeepsErrors() async throws {
-    let transport = RPCHTTPTransport(executor: HTTPLoopback(server: noteServer()))
-    let notes = CovalentClient(transport: transport).resolve($Notes.self)
-    try await notes.touch()
-    await #expect(throws: RPCError(.unauthenticated, "Sign in first.")) { try await notes.deny() }
-    await #expect(throws: RPCError(.failedPrecondition, "Rejected.")) { try await notes.reject() }
-    await #expect(throws: RPCError.opaque) { try await notes.leak() }
-    await #expect(throws: RPCError(.outOfInk, "Refill.")) { try await notes.print() }
 }
 
 @Test(arguments: ["/rpc/note/t", "/rpc/note/t?x=1"])
