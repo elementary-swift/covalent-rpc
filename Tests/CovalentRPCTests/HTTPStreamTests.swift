@@ -144,8 +144,10 @@ func streamDecodesWhereverItsChunksSplit(chunkSize: Int?) async throws {
 @Test func heartbeatsGoOutWhileTheStreamWaits() async throws {
     let slow = try await sent { _ = try await $0.slow() }
     let recorded = try await respond(to: slow, server: streamServer(heartbeat: .milliseconds(10)))
-    #expect(recorded.text.hasPrefix("[1]\n[]\n"))
-    #expect(recorded.text.hasSuffix("[2]\nnull\n"))
+    // A heartbeat may also fall between the last value and the end.
+    let lines = recorded.text.split(separator: "\n")
+    #expect(lines.contains("[]"))
+    #expect(lines.filter { $0 != "[]" } == ["[1]", "[2]", "null"])
     #expect(try await values(of: httpStreams(recorded.replayed(chunkSize: 2)).slow()) == [1, 2])
 }
 
