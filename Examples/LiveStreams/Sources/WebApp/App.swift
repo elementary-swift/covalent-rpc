@@ -11,9 +11,9 @@ struct App {
         JavaScriptEventLoop.installGlobalExecutor()
 
         // /rpc on the page's own origin: Vite forwards it to the server.
-        let transport = RPCHTTPTransport(executor: FetchExecutor(), options: .init(basePath: "/rpc"))
+        let client = CovalentClient(transport: RPCHTTPTransport(executor: FetchExecutor(), options: .init(basePath: "/rpc")))
 
-        let live = CovalentClient(transport: transport).resolve($Live.self)
+        let live = client.resolve($Live.self)
         Application(ContentView(live: live))
             .mount(in: .body)
     }

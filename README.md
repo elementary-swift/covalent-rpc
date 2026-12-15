@@ -46,7 +46,7 @@ distributed actor DeepThoughtActor: DeepThought {
 **Browser:** call it.
 
 ```swift
-let deepThought = CovalentClient(transport: transport).resolve($DeepThought.self)
+let deepThought = client.resolve($DeepThought.self)
 
 let answer = try await deepThought.answer(to: "Life, the Universe and Everything") // 42
 ```
@@ -82,14 +82,14 @@ Over HTTP the values arrive as [JSON Lines](https://jsonlines.org), with a heart
 The browser sends calls with `fetch`, from `CovalentRPCFetch`:
 
 ```swift
-let transport = RPCHTTPTransport(executor: FetchExecutor(), options: .init(basePath: "/rpc"))
+let client = CovalentClient(transport: RPCHTTPTransport(executor: FetchExecutor(), options: .init(basePath: "/rpc")))
 ```
 
 An app on macOS or iOS sends them with `URLSession`, from `CovalentRPCURLSession`:
 
 ```swift
 let executor = URLSessionExecutor(baseURL: URL(string: "https://api.example.com")!)
-let transport = RPCHTTPTransport(executor: executor, options: .init(basePath: "/rpc"))
+let client = CovalentClient(transport: RPCHTTPTransport(executor: executor, options: .init(basePath: "/rpc")))
 ```
 
 The server answers them from your HTTP handler:
