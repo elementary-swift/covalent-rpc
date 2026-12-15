@@ -11,9 +11,9 @@ struct App {
         JavaScriptEventLoop.installGlobalExecutor()
 
         // /rpc on the page's own origin: Vite forwards it locally, CloudFront when deployed.
-        let transport = RPCHTTPTransport(executor: FetchExecutor(), options: .init(basePath: "/rpc"))
+        let client = CovalentClient(transport: RPCHTTPTransport(executor: FetchExecutor(), options: .init(basePath: "/rpc")))
 
-        let hunt = CovalentClient(transport: transport).resolve($TreasureHunt.self)
+        let hunt = client.resolve($TreasureHunt.self)
         Application(ContentView(hunt: hunt))
             .mount(in: .body)
     }
