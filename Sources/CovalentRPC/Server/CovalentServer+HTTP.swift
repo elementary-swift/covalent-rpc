@@ -1,7 +1,7 @@
 #if !hasFeature(Embedded)
 
 public import HTTPTypes
-import NewCodable
+import Serialization
 
 extension CovalentServer {
     /// Answers a `POST` to `<basePath>/<serviceName>/<target>`. The host sends the response's head,
@@ -31,7 +31,7 @@ extension CovalentServer {
     /// ``streamBody(_:)`` or ``collectedBody``.
     public struct Response: ~Copyable, Sendable {
         fileprivate enum Body: ~Copyable, Sendable {
-            case bytes(GrowableEncodingBytes)
+            case bytes(GrowableSerializationBytes)
             case stream(any RPCEncodedStream, CovalentServer)
         }
 
@@ -47,7 +47,7 @@ extension CovalentServer {
         fileprivate init(_ reply: consuming RPCReply, server: CovalentServer) {
             switch consume reply {
             case .value(let json): self.init(head: .json, body: .bytes(json))
-            case .void: self.init(head: .noContent, body: .bytes(GrowableEncodingBytes()))
+            case .void: self.init(head: .noContent, body: .bytes(GrowableSerializationBytes()))
             case .stream(let stream): self.init(head: .stream, body: .stream(stream, server))
             case .failure(let error): self.init(error)
             }

@@ -1,5 +1,6 @@
 public import Distributed
-public import NewCodable
+public import Serialization
+import SerializationJSON
 
 /// The distributed actor system behind ``CovalentClient`` and ``CovalentServer``.
 ///
@@ -10,7 +11,7 @@ public final class CovalentActorSystem: DistributedActorSystem, Sendable {
     public typealias InvocationEncoder = RPCInvocationEncoder
     public typealias InvocationDecoder = RPCInvocationDecoder
     public typealias ResultHandler = RPCResultHandler
-    public typealias SerializationRequirement = CommonCodable
+    public typealias SerializationRequirement = CommonSerializable & CommonDeserializable
 
     /// Set on a client, `nil` on a server.
     private let transport: (any RPCTransport)?
@@ -49,7 +50,7 @@ public final class CovalentActorSystem: DistributedActorSystem, Sendable {
         RPCInvocationEncoder()
     }
 
-    public func remoteCall<Act: DistributedActor, Err: Error, Res: CommonCodable>(
+    public func remoteCall<Act: DistributedActor, Err: Error, Res: CommonSerializable & CommonDeserializable>(
         on actor: Act,
         target: RemoteCallTarget,
         invocation: inout RPCInvocationEncoder,
@@ -59,7 +60,7 @@ public final class CovalentActorSystem: DistributedActorSystem, Sendable {
         var body = try await call(invocation, on: actor.id, target: target, expecting: .value)
         let json = try await body.collect()
         guard !json.isEmpty else { throw RPCError.missingReply }
-        guard let result = try? NewJSONDecoder().decode(Res.self, from: json.span.bytes) else {
+        guard let result = try? JSONDeserializer().deserialize(Res.self, from: json.span.bytes) else {
             throw RPCError.malformedResponse
         }
         return result
@@ -67,7 +68,7 @@ public final class CovalentActorSystem: DistributedActorSystem, Sendable {
 
     /// Picked over ``remoteCall(on:target:invocation:throwing:returning:)`` for a method that returns
     /// a stream: makes the call, and returns once the server has started the stream.
-    public func remoteCall<Act: DistributedActor, Err: Error, Element: CommonCodable & SendableMetatype>(
+    public func remoteCall<Act: DistributedActor, Err: Error, Element: CommonSerializable & CommonDeserializable & SendableMetatype>(
         on actor: Act,
         target: RemoteCallTarget,
         invocation: inout RPCInvocationEncoder,

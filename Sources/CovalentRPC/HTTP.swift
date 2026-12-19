@@ -1,5 +1,6 @@
 import HTTPTypes
-import NewCodable
+import Serialization
+import SerializationJSON
 
 extension RPCCall {
     /// `/<serviceName>/<target>`.
@@ -54,7 +55,9 @@ extension String {
     }
 }
 
-@JSONCodable
+@JSONSerializable
+
+@JSONDeserializable
 struct RPCErrorBody {
     var code: String
     var message: String
@@ -63,14 +66,14 @@ struct RPCErrorBody {
 extension RPCError {
     /// Decodes the JSON of a code and a message, as ``json`` encodes it.
     init?(json: Span<UInt8>) {
-        guard let body = try? NewJSONDecoder().decode(RPCErrorBody.self, from: json.bytes) else { return nil }
+        guard let body = try? JSONDeserializer().deserialize(RPCErrorBody.self, from: json.bytes) else { return nil }
         self.init(Code(rawValue: body.code), body.message)
     }
 
     /// The JSON of its code and message.
-    var json: GrowableEncodingBytes {
+    var json: GrowableSerializationBytes {
         // Two strings always encode.
-        try! NewJSONEncoder().encode(RPCErrorBody(code: code.rawValue, message: message))
+        try! JSONSerializer().serialize(RPCErrorBody(code: code.rawValue, message: message))
     }
 }
 

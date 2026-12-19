@@ -1,6 +1,6 @@
 import CovalentRPC
 import Distributed
-import NewCodable
+import Serialization
 
 /// Two kinds of streams: one that ends, and one that goes on for as long as someone listens.
 @Resolvable

@@ -1,4 +1,4 @@
-import NewCodable
+import Serialization
 
 /// Steps through JSON by its structure only: where values start and end, without decoding them.
 struct JSONScanner: ~Escapable {
@@ -118,7 +118,7 @@ extension [UInt8] {
     }
 }
 
-extension GrowableEncodingBytes {
+extension GrowableSerializationBytes {
     init(copying bytes: Span<UInt8>) {
         self.init(capacity: bytes.count)
         append(bytes.bytes)

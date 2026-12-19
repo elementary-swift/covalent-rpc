@@ -1,9 +1,10 @@
 import CovalentRPC
 import Distributed
-import NewCodable
+import Serialization
 
 /// One hunt.
-@CommonCodable
+@CommonSerializable
+@CommonDeserializable
 public struct Game: Sendable, Hashable {
     public var name: String
     /// The map is `size` × `size` squares.
@@ -16,7 +17,8 @@ public struct Game: Sendable, Hashable {
 }
 
 /// A square on the map, counted from the top left.
-@CommonCodable
+@CommonSerializable
+@CommonDeserializable
 public struct Cell: Sendable, Hashable {
     public var row: Int
     public var column: Int
@@ -28,7 +30,8 @@ public struct Cell: Sendable, Hashable {
 }
 
 /// What digging at a square turned up.
-@CommonCodable
+@CommonSerializable
+@CommonDeserializable
 public enum DigResult: Sendable, Equatable {
     case found
     /// Steps along rows and columns to the treasure.

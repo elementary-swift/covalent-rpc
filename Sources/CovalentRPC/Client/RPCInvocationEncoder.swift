@@ -1,8 +1,9 @@
 public import Distributed
-public import NewCodable
+public import Serialization
+import SerializationJSON
 
 public struct RPCInvocationEncoder: DistributedTargetInvocationEncoder {
-    public typealias SerializationRequirement = CommonCodable
+    public typealias SerializationRequirement = CommonSerializable & CommonDeserializable
 
     /// The recorded arguments as a JSON array.
     private(set) var body: [UInt8] = [.openBracket]
@@ -18,11 +19,11 @@ public struct RPCInvocationEncoder: DistributedTargetInvocationEncoder {
         if substitutions > 1 { throw RPCError.genericMethod }
     }
 
-    public mutating func recordArgument<Value: CommonCodable>(
+    public mutating func recordArgument<Value: CommonSerializable & CommonDeserializable>(
         _ argument: RemoteCallArgument<Value>
     ) throws {
         if body.count > 1 { body.append(.comma) }
-        try NewJSONEncoder().encode(argument.value) { bytes throws(CodingError.Encoding) in
+        try JSONSerializer().serialize(argument.value) { bytes throws(SerializationError) in
             self.body.append(addingCapacity: bytes.byteCount) { output in
                 for index in bytes.byteOffsets { output.append(bytes[index]) }
             }
@@ -31,7 +32,7 @@ public struct RPCInvocationEncoder: DistributedTargetInvocationEncoder {
 
     public mutating func recordErrorType<E: Error>(_ type: E.Type) throws {}
 
-    public mutating func recordReturnType<R: CommonCodable>(_ type: R.Type) throws {}
+    public mutating func recordReturnType<R: CommonSerializable & CommonDeserializable>(_ type: R.Type) throws {}
 
     public mutating func doneRecording() throws {
         body.append(.closeBracket)

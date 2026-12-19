@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "CovalentRPCURLSession", targets: ["CovalentRPCURLSession"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/swiftlang/swift-serialization.git", exact: "0.0.1"),
+        .package(url: "https://github.com/swiftlang/swift-serialization.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/apple/swift-http-types.git", from: "1.8.0", traits: []),
         .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", from: "0.65.0"),
     ],
@@ -19,7 +19,8 @@ let package = Package(
             name: "CovalentRPC",
             dependencies: [
                 .product(name: "HTTPTypes", package: "swift-http-types"),
-                .product(name: "NewCodable", package: "swift-serialization"),
+                .product(name: "Serialization", package: "swift-serialization"),
+                .product(name: "SerializationJSON", package: "swift-serialization"),
             ],
             swiftSettings: [
                 .enableExperimentalFeature("Lifetimes"),

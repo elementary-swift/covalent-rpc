@@ -1,4 +1,5 @@
-import NewCodable
+import Serialization
+import SerializationJSON
 
 /// How an ``RPCStream`` travels over HTTP, as [JSON Lines](https://jsonlines.org): one JSON value
 /// per line, each ended by `\n`.
@@ -18,7 +19,7 @@ enum JSONLines {
 }
 
 /// A line of a stream's JSON Lines, as the server writes it.
-enum JSONLine<Element: CommonCodable> {
+enum JSONLine<Element: CommonSerializable & CommonDeserializable> {
     case value(Element)
     case heartbeat
     case end
@@ -28,7 +29,7 @@ enum JSONLine<Element: CommonCodable> {
 /// A stream's values, read from its JSON Lines as the body arrives. Skips heartbeats, throws what a
 /// failure line says, and ``RPCError/interruptedStream`` for a body that stops before the stream
 /// ends.
-struct JSONLinesValues<Element: CommonCodable>: AsyncSequence, Sendable {
+struct JSONLinesValues<Element: CommonSerializable & CommonDeserializable>: AsyncSequence, Sendable {
     /// Taken by the one iteration ``RPCStream`` allows.
     private let body: Once<any RPCBodyReader & ~Copyable>
 
@@ -62,7 +63,7 @@ private final class JSONLinesReader {
         self.body = consume body
     }
 
-    func next<Element: CommonCodable>(_: Element.Type) async throws -> Element? {
+    func next<Element: CommonSerializable & CommonDeserializable>(_: Element.Type) async throws -> Element? {
         guard var body = body.take() else { return nil }
         var element: Element?
         while true {
@@ -98,9 +99,12 @@ private final class JSONLinesReader {
     }
 
     /// Decodes a value, which comes as `[<value>]`.
-    private static func decode<Element: CommonCodable>(_: Element.Type, from json: Span<UInt8>) throws(RPCError) -> Element {
+    private static func decode<Element: CommonSerializable & CommonDeserializable>(
+        _: Element.Type,
+        from json: Span<UInt8>
+    ) throws(RPCError) -> Element {
         do {
-            return try NewJSONDecoder().decode(InlineArray<1, Element>.self, from: json.bytes)[0]
+            return try JSONDeserializer().deserialize(InlineArray<1, Element>.self, from: json.bytes)[0]
         } catch {
             throw .malformedResponse
         }

@@ -1,7 +1,7 @@
 #if !hasFeature(Embedded)
 
 public import Distributed
-import NewCodable
+import Serialization
 
 /// Hosts services and answers calls to them. Plug ``respond(to:body:)`` into any HTTP server.
 ///
@@ -176,7 +176,7 @@ struct InProcessTransport: RPCTransport {
 
     /// Lends a value's JSON once, or nothing for `Void`.
     struct ValueBody: RPCBodyReader, ~Copyable {
-        var json: GrowableEncodingBytes?
+        var json: GrowableSerializationBytes?
 
         mutating func next(_ chunk: (Span<UInt8>) throws -> Void) async throws -> Bool {
             guard let json = json.take() else { return false }
