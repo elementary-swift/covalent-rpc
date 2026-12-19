@@ -1,4 +1,5 @@
-import NewCodable
+import Serialization
+import SerializationJSON
 
 /// A stream a method returned, as the server sees it: with its element type erased.
 ///
@@ -95,9 +96,9 @@ extension JSONLine {
         switch self {
         case .value(let value):
             let one: InlineArray<1, Element> = [value]
-            let encoded: GrowableEncodingBytes
+            let encoded: GrowableSerializationBytes
             do {
-                encoded = try NewJSONEncoder().encode(one)
+                encoded = try JSONSerializer().serialize(one)
             } catch {
                 return try await Self.failure(callerError(error)).write(to: chunk, callerError: callerError)
             }

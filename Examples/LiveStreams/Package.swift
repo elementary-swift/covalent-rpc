@@ -9,7 +9,7 @@ let package = Package(
         .package(url: "https://github.com/elementary-swift/elementary-ui.git", from: "0.10.0"),
         .package(url: "https://github.com/elementary-swift/elementary-flow.git", from: "0.1.0"),
         .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", from: "0.65.0"),
-        .package(url: "https://github.com/swiftlang/swift-serialization.git", exact: "0.0.1"),
+        .package(url: "https://github.com/swiftlang/swift-serialization.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/hummingbird-project/hummingbird.git", from: "2.29.0"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.6.0"),
     ],
@@ -18,7 +18,7 @@ let package = Package(
             name: "Shared",
             dependencies: [
                 .product(name: "CovalentRPC", package: "covalent-rpc"),
-                .product(name: "NewCodable", package: "swift-serialization"),
+                .product(name: "Serialization", package: "swift-serialization"),
             ]
         ),
         .executableTarget(
@@ -29,7 +29,7 @@ let package = Package(
                 .product(name: "CovalentRPCFetch", package: "covalent-rpc"),
                 .product(name: "ElementaryUI", package: "elementary-ui"),
                 .product(name: "ElementaryFlow", package: "elementary-flow"),
-                .product(name: "NewCodable", package: "swift-serialization"),
+                .product(name: "Serialization", package: "swift-serialization"),
                 .product(name: "JavaScriptKit", package: "JavaScriptKit"),
                 .product(name: "JavaScriptEventLoop", package: "JavaScriptKit"),
             ],

@@ -1,6 +1,6 @@
 public import CovalentRPC
 public import Distributed
-import NewCodable
+import Serialization
 import Synchronization
 
 /// What the integration tests call, the same for every executor.

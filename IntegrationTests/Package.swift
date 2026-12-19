@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.macOS(.v27)],
     dependencies: [
         .package(name: "covalent-rpc", path: ".."),
-        .package(url: "https://github.com/swiftlang/swift-serialization.git", exact: "0.0.1"),
+        .package(url: "https://github.com/swiftlang/swift-serialization.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/hummingbird-project/hummingbird.git", from: "2.29.0"),
         .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", from: "0.65.0"),
     ],
@@ -16,7 +16,7 @@ let package = Package(
             name: "TestService",
             dependencies: [
                 .product(name: "CovalentRPC", package: "covalent-rpc"),
-                .product(name: "NewCodable", package: "swift-serialization"),
+                .product(name: "Serialization", package: "swift-serialization"),
             ],
             // The Wasm SDK's static stdlib doesn't link Distributed on its own.
             linkerSettings: [.linkedLibrary("swiftDistributed", .when(platforms: [.wasi]))]

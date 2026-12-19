@@ -9,7 +9,7 @@ let package = Package(
         .package(url: "https://github.com/elementary-swift/elementary-ui.git", from: "0.10.0"),
         .package(url: "https://github.com/elementary-swift/elementary-flow.git", from: "0.1.0"),
         .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", from: "0.65.0"),
-        .package(url: "https://github.com/swiftlang/swift-serialization.git", exact: "0.0.1"),
+        .package(url: "https://github.com/swiftlang/swift-serialization.git", .upToNextMinor(from: "0.1.1")),
         .package(url: "https://github.com/apple/swift-http-types.git", from: "1.8.0", traits: []),
         .package(url: "https://github.com/awslabs/swift-aws-lambda-runtime.git", from: "3.0.0"),
         .package(url: "https://github.com/awslabs/swift-aws-lambda-events.git", from: "1.5.0"),
@@ -19,7 +19,7 @@ let package = Package(
             name: "Shared",
             dependencies: [
                 .product(name: "CovalentRPC", package: "covalent-rpc"),
-                .product(name: "NewCodable", package: "swift-serialization"),
+                .product(name: "Serialization", package: "swift-serialization"),
             ]
         ),
         .executableTarget(

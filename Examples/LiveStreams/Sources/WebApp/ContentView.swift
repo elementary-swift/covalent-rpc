@@ -2,7 +2,7 @@ import BrowserInterop
 import CovalentRPC
 import ElementaryFlow
 import ElementaryUI
-import NewCodable
+import Serialization
 import Shared
 
 @View
