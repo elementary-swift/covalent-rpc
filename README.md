@@ -5,12 +5,11 @@ Define your API as a Swift protocol, implement it as a [distributed actor](https
 
 Works with Embedded Swift in the browser!
 
-> [!WARNING]
-> **Early proof of concept. Not ready for use.**
-> Alpha releases only. The API and the wire format will change without notice. Requires a Swift `6.5.x` snapshot.
+> [!NOTE]
+> Requires a Swift `6.5.x` snapshot until 6.5 ships. The API and wire format may still change between minor versions.
 >
 > ```swift
-> .package(url: "https://github.com/elementary-swift/covalent-rpc.git", exact: "0.1.0-alpha.0")
+> .package(url: "https://github.com/elementary-swift/covalent-rpc.git", .upToNextMinor(from: "0.1.0-beta.0"))
 > ```
 
 ## Live demo

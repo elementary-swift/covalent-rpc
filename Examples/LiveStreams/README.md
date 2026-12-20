@@ -2,9 +2,6 @@
 
 Two distributed methods that return an `RPCStream`: a countdown that ends, and a click counter that every open page shares live. The page is an [ElementaryUI](https://github.com/elementary-swift/elementary-ui) app in Embedded Swift, the server runs on [Hummingbird](https://github.com/hummingbird-project/hummingbird).
 
-> [!WARNING]
-> A demo of an early proof of concept, not a template for real apps.
-
 ## The RPC part
 
 [Shared](Sources/Shared/Live.swift):
