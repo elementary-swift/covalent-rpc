@@ -2,9 +2,6 @@
 
 A treasure hunt whose rules live on the server, so players can't find the treasure by reading the page's code. The page and the server are both Swift: the page is an [ElementaryUI](https://github.com/elementary-swift/elementary-ui) app, the server runs on AWS Lambda, and they share no hand-written API code. [Play it](https://treasure-hunt.examples.elementary.codes).
 
-> [!WARNING]
-> A demo of an early proof of concept, not a template for real apps.
-
 ## The RPC part
 
 That's all the API there is. [Shared](Sources/Shared/Hunt.swift):
